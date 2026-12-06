@@ -1,0 +1,10 @@
+allowBuilds:
+    "@clerk/shared": false
+    core-js: false
+    esbuild: true
+permissions:
+    posthog-js:
+        skills: false
+overrides:
+    # convex@1.51.1 pins ws@8.21.0 (GHSA: memory-exhaustion DoS). Remove once convex ships ws >= 8.23.0.
+    ws: ^8.23.1

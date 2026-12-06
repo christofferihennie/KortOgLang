@@ -10,7 +10,7 @@ export default function DynamicUserProfile() {
     return resolvedTheme === "dark" ? (
         <UserProfile
             appearance={{
-                baseTheme: dark,
+                theme: dark,
             }}
         />
     ) : (
