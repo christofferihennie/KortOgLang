@@ -1,5 +1,5 @@
 import { v } from "convex/values";
-import { round_names_7, round_names_9 } from "../shared/constants/rounds";
+import { game_types } from "../shared/constants/rounds";
 import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
 import { getUserInternal } from "./users";
@@ -143,7 +143,7 @@ export const createGame = mutation({
     args: {
         players: v.array(v.id("users")),
         location: v.id("locations"),
-        gameType: v.union(v.literal("7 runder"), v.literal("9 runder")),
+        gameType: v.union(v.literal("7 runder"), v.literal("9 runder"), v.literal("bondebridge")),
         gameMaster: v.boolean(),
     },
     handler: async (ctx, args) => {
@@ -167,8 +167,9 @@ export const createGame = mutation({
             gameMaster: args.gameMaster,
         });
 
-        const ant_rounds = args.gameType === "9 runder" ? 9 : 7;
-        const round_names = args.gameType === "9 runder" ? round_names_9 : round_names_7;
+        const gameType = game_types[args.gameType];
+        const ant_rounds = gameType.length
+        const round_names = gameType
 
         const rounds: Id<"rounds">[] = [];
         for (const round of round_names.slice(0, ant_rounds)) {
