@@ -112,7 +112,6 @@ export default function RoundTracker(props: {
                                                     ? participant.userId !== user?._id
                                                     : participant.gameMaster
                                             }
-                                            min={0}
                                             onChange={(e) => {
                                                 const value = e.target.value;
 
@@ -129,10 +128,9 @@ export default function RoundTracker(props: {
 
                                                 const numericValue = Number.parseInt(value, 10);
 
-                                                // Only update server if it's a valid number and >= 0
+                                                // Only update server if it's a valid number
                                                 if (
-                                                    !Number.isNaN(numericValue) &&
-                                                    numericValue >= 0
+                                                    !Number.isNaN(numericValue)
                                                 ) {
                                                     updateUserScore({
                                                         roundScoreId: participant._id,
