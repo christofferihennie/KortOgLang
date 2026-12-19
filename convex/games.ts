@@ -4,6 +4,10 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
 import { getUserInternal } from "./users";
 
+function compareScores(gameType: Doc<"games">["type"], scoreA: number, scoreB: number): number {
+    return gameType === "bondebridge" ? scoreB - scoreA : scoreA - scoreB;
+}
+
 export const getFinishedGames = query({
     args: {
         n: v.optional(v.number()),
@@ -262,7 +266,9 @@ export const finishGame = mutation({
             {} as Record<Id<"users">, number>,
         );
 
-        const standings = Object.entries(totalScores).sort((a, b) => a[1] - b[1]);
+        const standings = Object.entries(totalScores).sort((a, b) =>
+            compareScores(game.type, a[1], b[1]),
+        );
         await ctx.db.patch(game._id, {
             winnerId: standings[0][0] as Id<"users">,
         });
@@ -290,6 +296,9 @@ export const getGameStanding = query({
         gameId: v.id("games"),
     },
     handler: async (ctx, args) => {
+        const game = await ctx.db.get(args.gameId);
+        if (!game) throw new Error("Game not found");
+
         const rounds = await ctx.db
             .query("rounds")
             .withIndex("by_game", (q) => q.eq("gameId", args.gameId))
@@ -333,9 +342,17 @@ export const getGameStanding = query({
                 user: users[index],
                 totalScore: totalScores[userId],
             }))
-            .sort((a, b) => a.totalScore - b.totalScore);
+            .sort((a, b) => compareScores(game.type, a.totalScore, b.totalScore));
 
-        return standings;
+        return standings.map((player) => {
+            const playersAhead = standings.filter(
+                (p) => compareScores(game.type, p.totalScore, player.totalScore) < 0,
+            ).length;
+            return {
+                ...player,
+                position: playersAhead + 1,
+            };
+        });
     },
 });
 

@@ -13,18 +13,10 @@ export default function Podium({ gameId }: { gameId: Id<"games"> }) {
         return <div>Loading...</div>;
     }
 
-    const playersWithPositions = standing.map((player) => {
-        const playersAhead = standing.filter(
-            (p) => (p.totalScore || 0) < (player.totalScore || 0),
-        ).length;
-        const position = playersAhead + 1;
-        return { ...player, position };
-    });
-
     // Get podium players (positions 1, 2, 3)
-    const firstPlace = playersWithPositions.filter((p) => p.position === 1);
-    const secondPlace = playersWithPositions.filter((p) => p.position === 2);
-    const thirdPlace = playersWithPositions.filter((p) => p.position === 3);
+    const firstPlace = standing.filter((p) => p.position === 1);
+    const secondPlace = standing.filter((p) => p.position === 2);
+    const thirdPlace = standing.filter((p) => p.position === 3);
 
     return (
         <div className='flex flex-col items-center'>
@@ -73,7 +65,7 @@ export default function Podium({ gameId }: { gameId: Id<"games"> }) {
                 </div>
             </div>
             <div className='grid grid-cols-2 gap-4'>
-                {playersWithPositions
+                {standing
                     .filter((p) => p.position > 3)
                     .map((player) => (
                         <p
