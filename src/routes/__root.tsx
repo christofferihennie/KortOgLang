@@ -14,6 +14,9 @@ import type { ConvexReactClient } from "convex/react"
 import { ConvexProviderWithClerk } from "convex/react-clerk"
 import type { ReactNode } from "react"
 
+import { Menubar } from "@/components/menubar";
+import { ThemeProvider } from "@/components/ui/theme-provider";
+
 import appCss from "../styles.css?url"
 
 const fetchClerkAuth = createServerFn({ method: "GET" }).handler(async () => {
@@ -64,10 +67,10 @@ export const Route = createRootRouteWithContext<{
     }
   },
   notFoundComponent: () => (
-    <main className="container mx-auto p-4 pt-16">
+    <div className="container mx-auto p-4 pt-16">
       <h1>404</h1>
       <p>The requested page could not be found.</p>
-    </main>
+    </div>
   ),
   shellComponent: RootDocument,
 })
@@ -79,23 +82,28 @@ function RootDocument({ children }: { children: ReactNode }) {
     <ClerkProvider>
       {/* oxlint-disable-next-line react/hooks */}
       <ConvexProviderWithClerk client={convexClient} useAuth={useAuth}>
-        <html lang="en">
+        <html lang="no" suppressHydrationWarning>
           <head>
             <HeadContent />
           </head>
           <body>
-            {children}
-            <TanStackDevtools
-              config={{
-                position: "bottom-right",
-              }}
-              plugins={[
-                {
-                  name: "Tanstack Router",
-                  render: <TanStackRouterDevtoolsPanel />,
-                },
-              ]}
-            />
+            <ThemeProvider defaultTheme="dark" storageKey="color-theme">
+              <div className="flex min-h-svh flex-col">
+                <main className="flex flex-1 flex-col gap-2 px-6 pb-6">{children}</main>
+              </div>
+              <Menubar />
+              <TanStackDevtools
+                config={{
+                  position: "bottom-right",
+                }}
+                plugins={[
+                  {
+                    name: "Tanstack Router",
+                    render: <TanStackRouterDevtoolsPanel />,
+                  },
+                ]}
+              />
+            </ThemeProvider>
             <Scripts />
           </body>
         </html>
