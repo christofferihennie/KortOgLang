@@ -4,15 +4,11 @@ import { createRouter as createTanStackRouter } from "@tanstack/react-router"
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query"
 import { ConvexReactClient } from "convex/react"
 
+import { env } from "@/env"
 import { routeTree } from "./routeTree.gen"
 
 export function getRouter() {
-  const convexUrl = import.meta.env.VITE_CONVEX_URL
-  if (!convexUrl) {
-    throw new Error("Missing VITE_CONVEX_URL environment variable")
-  }
-
-  const convexClient = new ConvexReactClient(convexUrl, {
+  const convexClient = new ConvexReactClient(env.VITE_CONVEX_URL, {
     unsavedChangesWarning: false,
   })
   const convexQueryClient = new ConvexQueryClient(convexClient)

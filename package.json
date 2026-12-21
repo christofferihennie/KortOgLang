@@ -28,6 +28,7 @@
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
     "@fontsource-variable/nunito-sans": "^5.3.1",
     "@shadcn/react": "^0.3.1",
+    "@t3-oss/env-core": "^0.13.11",
     "@tailwindcss/vite": "^4",
     "@tanstack/react-devtools": "latest",
     "@tanstack/react-form": "^1.33.6",
