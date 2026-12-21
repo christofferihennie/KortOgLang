@@ -23,7 +23,7 @@ export function Menubar() {
   return (
     <nav
       aria-label="Hovedmeny"
-      className="absolute bottom-0 flex h-32 w-screen justify-evenly rounded-t-4xl bg-accent py-2 pb-12"
+      className="sticky bottom-0 z-40 flex h-32 w-full shrink-0 justify-evenly rounded-t-4xl bg-accent py-2 pb-12"
     >
       {routes.map((r) => (
         <Link

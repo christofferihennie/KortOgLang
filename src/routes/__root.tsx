@@ -2,17 +2,14 @@ import { ClerkProvider, useAuth } from "@clerk/tanstack-react-start"
 import { auth } from "@clerk/tanstack-react-start/server"
 import type { ConvexQueryClient } from "@convex-dev/react-query"
 import { TanStackDevtools } from "@tanstack/react-devtools"
-import type { QueryClient } from "@tanstack/react-query"
-import {
-  HeadContent,
-  Scripts,
-  createRootRouteWithContext,
-} from "@tanstack/react-router"
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
-import { createServerFn } from "@tanstack/react-start"
-import type { ConvexReactClient } from "convex/react"
-import { ConvexProviderWithClerk } from "convex/react-clerk"
-import type { ReactNode } from "react"
+import { formDevtoolsPlugin } from "@tanstack/react-form-devtools";
+import type { QueryClient } from "@tanstack/react-query";
+import { HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
+import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { createServerFn } from "@tanstack/react-start";
+import type { ConvexReactClient } from "convex/react";
+import { ConvexProviderWithClerk } from "convex/react-clerk";
+import type { ReactNode } from "react";
 
 import { Menubar } from "@/components/menubar";
 import { ThemeProvider } from "@/components/ui/theme-provider";
@@ -82,7 +79,7 @@ function RootDocument({ children }: { children: ReactNode }) {
     <ClerkProvider>
       {/* oxlint-disable-next-line react/hooks */}
       <ConvexProviderWithClerk client={convexClient} useAuth={useAuth}>
-        <html lang="no" suppressHydrationWarning>
+        <html lang="no" suppressHydrationWarning className="scroll-pb-32">
           <head>
             <HeadContent />
           </head>
@@ -90,8 +87,8 @@ function RootDocument({ children }: { children: ReactNode }) {
             <ThemeProvider defaultTheme="dark" storageKey="color-theme">
               <div className="flex min-h-svh flex-col">
                 <main className="flex flex-1 flex-col gap-2 px-6 pb-6">{children}</main>
+                <Menubar />
               </div>
-              <Menubar />
               <TanStackDevtools
                 config={{
                   position: "bottom-right",
@@ -101,6 +98,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                     name: "Tanstack Router",
                     render: <TanStackRouterDevtoolsPanel />,
                   },
+                  formDevtoolsPlugin()
                 ]}
               />
             </ThemeProvider>
